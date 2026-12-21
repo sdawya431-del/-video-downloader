@@ -41,7 +41,6 @@ class handler(BaseHTTPRequestHandler):
             tmp = tempfile.mkdtemp(dir="/tmp")
             opts = {"outtmpl": os.path.join(tmp, "media.%(ext)s"), "noplaylist": True, "quiet": True,
                     "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "ios", "mweb", "web"]}},
-                    "http_headers": {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"},
                     "format": "bestaudio[ext=m4a]/bestaudio/best" if fmt == "audio" else f"best[height<={quality}][ext=mp4]/best[height<={quality}]/best"}
             with yt_dlp.YoutubeDL(opts) as ydl: ydl.download([url])
             files = glob.glob(tmp + "/*")

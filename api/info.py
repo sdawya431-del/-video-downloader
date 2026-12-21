@@ -37,7 +37,7 @@ class handler(BaseHTTPRequestHandler):
                 except Exception:
                     pass
             opts = {"quiet": True, "noplaylist": True, "skip_download": True,
-                    "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "ios", "mweb", "web"]}}, "http_headers": {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"}}
+                    "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "ios", "mweb", "web"]}}}
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
             sizes = {}
