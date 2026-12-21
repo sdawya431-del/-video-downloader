@@ -1,5 +1,5 @@
 from http.server import BaseHTTPRequestHandler
-import json, urllib.request
+import json, urllib.request, urllib.parse
 import yt_dlp
 
 class handler(BaseHTTPRequestHandler):
@@ -18,8 +18,26 @@ class handler(BaseHTTPRequestHandler):
             if "/share/" in url or "vt.tiktok.com" in url or "vm.tiktok.com" in url:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=20) as resp: url = resp.geturl()
+
+            if "tiktok.com" in url:
+                try:
+                    api = "https://www.tikwm.com/api/?url=" + urllib.parse.quote(url, safe="")
+                    req = urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        d = json.loads(resp.read()).get("data") or {}
+                    if d.get("play"):
+                        out = {"title": d.get("title"), "thumbnail": d.get("cover"),
+                               "duration": d.get("duration"), "uploader": (d.get("author") or {}).get("nickname"),
+                               "platform": "TikTok", "sizes": {}}
+                        body = json.dumps(out).encode()
+                        self.send_response(200); self._cors()
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(body))); self.end_headers()
+                        self.wfile.write(body); return
+                except Exception:
+                    pass
             opts = {"quiet": True, "noplaylist": True, "skip_download": True,
-                    "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "web"]}}}
+                    "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "ios", "mweb", "web"]}}, "http_headers": {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"}}
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
             sizes = {}
