@@ -179,6 +179,12 @@ footer{text-align:center;color:var(--mut);margin-top:44px;line-height:2;font-siz
 <details><summary>هل التنزيل قانوني؟</summary><p>نزّل بس المحتوى اللي ليك حق تنزيله أو المسموح بمشاركته، واحترم حقوق أصحاب المحتوى.</p></details>
 </section>
 
+<h2>خد الموقع معاك 📲</h2>
+<section class="steps">
+<div class="step"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://video-downloader-zeta-three.vercel.app/" alt="QR" style="border-radius:14px;background:#fff;padding:8px"><p style="color:var(--mut);line-height:1.9;margin-top:8px">امسح الكود بكاميرا موبايلك وافتح الموقع على طول، أو ابعته لصحابك.</p></div>
+<div class="step"><i>🏆</i><b>إنجازاتك</b><p style="color:var(--mut);line-height:1.9;margin-top:6px" id="achieve">نزّلت 0 فيديو من موقعنا. يلا ابدأ!</p></div>
+<div class="step"><i>💾</i><b>وضع توفير الباقة</b><p style="color:var(--mut);line-height:1.9;margin-top:6px" id="saver">بنظبط الجودة تلقائيًا حسب سرعة نتك عشان مناكلش باقتك.</p></div>
+</section>
 <div class="ad"><script>atOptions={'key':'c20db010a4f0dd7220cf5f1c955081d5','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/c20db010a4f0dd7220cf5f1c955081d5"></script></div>
 
 <footer>نزّل فيديو — مجانًا وبدون برامج<br>استخدم الموقع لتنزيل المحتوى اللي ليك حق تنزيله فقط.</footer>
@@ -217,15 +223,22 @@ async function go(){
     const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({url,format:$('format').value,quality:$('quality').value})});
     if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'مشكلة في التنزيل');}
-    const total=+r.headers.get('Content-Length')||0,reader=r.body.getReader();let got=0;const chunks=[];
+    const total=+r.headers.get('Content-Length')||0,reader=r.body.getReader();let got=0;const chunks=[];const t0=Date.now();
     while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
-      if(total)setProg(Math.round(got/total*100),(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا');}
+      if(total){const el=(Date.now()-t0)/1000,sp=el>0?got/1048576/el:0,eta=sp>0?Math.ceil((total-got)/1048576/sp):0;
+        setProg(Math.round(got/total*100),(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا • '+sp.toFixed(1)+' ميجا/ثانية'+(eta?' • فاضل '+eta+' ثانية':''));}}
     const blob=new Blob(chunks),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
     a.download=$('format').value==='audio'?'audio.m4a':'video.mp4';a.click();
-    setProg(100,'خلص التنزيل ✅');msg.textContent='تم التنزيل بنجاح 🎉 استمتع بالفيديو';
-    confetti();saveHist(url);
-  }catch(e){$('prog').style.display='none';
+    window._retried=false;setProg(100,'خلص التنزيل ✅');msg.textContent='تم التنزيل بنجاح 🎉 استمتع بالفيديو';
+    confetti();saveHist(url);localStorage.setItem('dlCount',(+localStorage.getItem('dlCount')||0)+1);renderAchieve();
+  }catch(e){
+    const q=$('quality');const order=['1080','720','480','360'];const i=order.indexOf(q.value);
+    if($('format').value==='video'&&i>=0&&i<order.length-1&&!window._retried){
+      window._retried=true;q.value=order[i+1];
+      msg.textContent='الجودة دي فشلت، بنجرّب جودة أقل تلقائيًا...';return go();
+    }
+    window._retried=false;$('prog').style.display='none';
     msg.textContent='معرفناش ننزّل الفيديو ده: '+e.message+' — جرّب رابط تاني أو جودة أقل.';}
 }
 async function preview(){
@@ -264,6 +277,23 @@ async function installApp(){
   if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
   else if(/iphone|ipad/i.test(navigator.userAgent)){$('msg').textContent='على الآيفون: اضغط زرار المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية» 📲';}
   else{$('msg').textContent='من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» 📲';}
+}
+
+// مميزات إضافية
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+window.addEventListener('load',async()=>{
+  try{const t=await navigator.clipboard.readText();
+    if(t&&/^https?:\/\//.test(t.trim())&&!$('url').value){$('url').value=t.trim();$('url').dispatchEvent(new Event('input'));
+      $('msg').textContent='لقينا رابط في الحافظة ولصقناه لك، اضغط نزّل دلوقتي ⬇️';}}catch(e){}
+  const c=navigator.connection;
+  if(c&&(c.saveData||/2g/.test(c.effectiveType||''))){$('quality').value='360';
+    $('saver').textContent='نتك بطيء أو وضع توفير البيانات شغال، فظبطنا الجودة على 360p تلقائيًا.';}
+  renderAchieve();
+});
+function renderAchieve(){
+  const n=+localStorage.getItem('dlCount')||0;
+  const badge=n>=50?'👑 أسطورة التنزيل':n>=20?'🔥 محترف':n>=5?'⭐ نجم صاعد':'🌱 مبتدئ';
+  const el=$('achieve'); if(el)el.textContent='نزّلت '+n+' فيديو من موقعنا. لقبك: '+badge;
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
 document.querySelectorAll('.feat').forEach(f=>io.observe(f));
