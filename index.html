@@ -1,204 +1,260 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="4_SgtWb1xsqe2zel5eRpdQk37vHV9h763woVJAQCWC0" />
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نزّل فيديو مجانًا | تنزيل فيديوهات فيسبوك وتيك توك وإنستجرام ويوتيوب بدون علامة مائية</title>
-<meta name="description" content="موقع مجاني لتنزيل الفيديوهات من فيسبوك وتيك توك وإنستجرام ويوتيوب وX بجودة عالية MP4 أو صوت MP3، بدون برامج وبدون تسجيل. الصق الرابط ونزّل في ثوانٍ مع شريط نسبة التنزيل.">
-<meta name="keywords" content="تنزيل فيديو, تنزيل فيديوهات, تحميل فيديو فيسبوك, تنزيل تيك توك بدون علامة مائية, تحميل ريلز انستجرام, تنزيل يوتيوب, تحويل فيديو الى mp3, video downloader">
-<meta name="robots" content="index,follow">
+<title>نزّل فيديو مجانًا | تنزيل فيديوهات فيسبوك وتيك توك وإنستجرام ويوتيوب بدون برامج</title>
+<meta name="description" content="موقع مجاني لتنزيل الفيديوهات من فيسبوك وتيك توك وإنستجرام ويوتيوب وتويتر بجودة عالية، مع معاينة قبل التنزيل وتحويل الفيديو إلى صوت MP3 وتنزيل جماعي، بدون برامج وبدون تسجيل.">
+<meta name="keywords" content="تنزيل فيديوهات, تحميل فيديو, تنزيل فيديو فيسبوك, تنزيل فيديو تيك توك, تحميل ريلز, تنزيل يوتيوب, تحويل فيديو الى صوت, video downloader">
 <link rel="canonical" href="https://video-downloader-zeta-three.vercel.app/">
+<meta property="og:title" content="نزّل فيديو مجانًا">
+<meta property="og:description" content="نزّل فيديوهات فيسبوك وتيك توك وإنستجرام بجودة عالية، مجانًا وبدون برامج.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="نزّل فيديو مجانًا من أي منصة">
-<meta property="og:description" content="الصق رابط الفيديو ونزّله MP4 أو MP3 في ثوانٍ، مجانًا وبدون تسجيل.">
 <meta property="og:url" content="https://video-downloader-zeta-three.vercel.app/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"نزّل فيديو","url":"https://video-downloader-zeta-three.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"تنزيل الفيديوهات من فيسبوك وتيك توك وإنستجرام ويوتيوب وX بجودة عالية أو صوت MP3 مجانًا."}
-</script>
-<style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:linear-gradient(160deg,#0b1120,#111c33 55%,#0d2b1d);color:#fff;margin:0;min-height:100vh}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-.logo{text-align:center;font-size:15px;color:#94a3b8;letter-spacing:1px}
-h1{text-align:center;font-size:clamp(30px,6vw,48px);margin:10px 0 6px;background:linear-gradient(90deg,#22c55e,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{text-align:center;color:#cbd5e1;font-size:17px;margin:0 0 18px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
-.badge{background:#1e293b;border:1px solid #334155;padding:7px 14px;border-radius:999px;font-size:14px}
-.card{background:rgba(30,41,59,.92);border:1px solid #334155;padding:26px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.row{display:flex;gap:8px}.row input{flex:1}
-input,select,button{padding:15px;border-radius:13px;border:0;font-size:16px;font-family:inherit}
-input,select{background:#fff;color:#111;width:100%}
-.paste{background:#334155;color:#fff;cursor:pointer;white-space:nowrap}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.go{width:100%;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:800;font-size:19px;cursor:pointer;padding:17px}
-.go:disabled{opacity:.6}
-#msg{min-height:26px;color:#fbbf24;text-align:center;font-size:16px}
-#barwrap{display:none;background:#0f172a;border-radius:12px;height:24px;overflow:hidden;margin:10px 0}
-#bar{background:linear-gradient(90deg,#16a34a,#4ade80);height:100%;width:0%;transition:width .2s}
-#pct{font-size:34px;font-weight:800;color:#22c55e;text-align:center;min-height:42px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
-.feat{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:18px;padding:20px}
-.feat h3{margin:0 0 8px;font-size:18px}.feat p{margin:0;color:#cbd5e1;line-height:1.7}
-h2{text-align:center;margin:38px 0 14px;font-size:26px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:18px;padding:20px;text-align:center;line-height:1.7;color:#e2e8f0}
-.step b{display:block;font-size:30px;color:#22c55e}
-details{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:14px;padding:16px 20px;margin:10px 0}
-summary{cursor:pointer;font-weight:700;font-size:17px}
-details p{color:#cbd5e1;line-height:1.8}
-.hist{margin-top:16px}.hist div{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 14px;margin:6px 0;font-size:13px;color:#94a3b8;word-break:break-all}
-footer{text-align:center;color:#64748b;margin-top:40px;font-size:14px;line-height:1.8}
-.ad{margin-top:18px;overflow:hidden;text-align:center}
-@media(max-width:560px){.opts{grid-template-columns:1fr}}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"نزّل فيديو","url":"https://video-downloader-zeta-three.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('groleegni.net',12536091,document.createElement('script'))</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f1f5f9;--mut:#94a3b8;--acc:#22c55e;--acc2:#06b6d4}
+body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+body.light{--bg:#eef2ff;--card:rgba(255,255,255,.75);--line:rgba(15,23,42,.12);--txt:#0f172a;--mut:#475569}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:420px;height:420px;background:#2563eb;top:-140px;inset-inline-start:-100px}
+.o2{width:380px;height:380px;background:#9333ea;bottom:-120px;inset-inline-end:-80px;animation-delay:-5s}
+.o3{width:260px;height:260px;background:#059669;top:45%;inset-inline-start:55%;animation-delay:-9s}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(60px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:28px 16px 60px}
+.hero{text-align:center;padding:34px 0 8px;animation:rise .8s ease both}
+.logo{font-size:64px;display:inline-block;animation:bounce 2.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,7vw,58px);font-weight:900;line-height:1.25;background:linear-gradient(90deg,#38bdf8,#a78bfa,#34d399,#38bdf8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.sub{color:var(--mut);font-size:clamp(15px,3.4vw,19px);margin-top:10px;line-height:1.9}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.badge{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer;transition:.25s;animation:rise .7s ease both}
+.badge:hover{transform:translateY(-3px) scale(1.05);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 20px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .9s .15s ease both}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:6px;transition:.25s}
+.drop.over{border-color:var(--acc);background:rgba(34,197,94,.08);transform:scale(1.01)}
+#url{width:100%;padding:17px;border:0;border-radius:14px;font-size:16px;font-family:inherit;background:rgba(127,127,127,.12);color:var(--txt);outline:none;direction:ltr;text-align:left}
+#platformTag{display:none;margin-top:10px;font-weight:800;color:var(--acc2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+select{flex:1;min-width:140px;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--txt);font-family:inherit;font-size:15px}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:14px;padding:14px 20px;font-size:15px;transition:.2s;background:rgba(127,127,127,.16);color:var(--txt)}
+.btn:hover{transform:translateY(-2px)}
+.go{width:100%;margin-top:16px;padding:19px;font-size:21px;color:#fff;background:linear-gradient(90deg,#16a34a,#06b6d4,#2563eb);background-size:200% 100%;animation:shine 4s linear infinite;box-shadow:0 14px 34px rgba(34,197,94,.35)}
+.go:active{transform:scale(.98)}
+#prog{display:none;margin-top:20px;text-align:center}
+.ring{width:130px;height:130px;margin:0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+.bar{height:14px;background:rgba(127,127,127,.2);border-radius:999px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#22c55e,#06b6d4);transition:width .3s}
+#msg{margin-top:16px;text-align:center;line-height:1.9;color:var(--mut);min-height:28px}
+#preview{display:none;margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:14px;animation:rise .5s ease both}
+#preview img{width:100%;border-radius:12px;max-height:280px;object-fit:cover}
+#ptitle{font-weight:800;margin:10px 0 4px;line-height:1.7}
+#pmeta{color:var(--mut);font-size:14px;line-height:1.9}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--txt);font-family:inherit;margin-top:10px;direction:ltr}
+.ad{text-align:center;margin:26px auto;overflow:hidden}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 22px;min-width:130px}
+.stat b{font-size:28px;display:block;color:var(--acc)}
+.stat span{color:var(--mut);font-size:13px}
+h2{text-align:center;font-size:clamp(24px,5vw,34px);margin:44px 0 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.25s;opacity:0;transform:translateY(24px)}
+.feat.show{opacity:1;transform:none;transition:.6s ease}
+.feat:hover{transform:translateY(-5px);border-color:var(--acc2)}
+.feat h3{margin-bottom:8px;font-size:18px}
+.feat p{color:var(--mut);line-height:1.9;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:center}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step i{font-style:normal;font-size:34px;display:block;margin-bottom:8px}
+.faq details{background:var(--card)}
+.faq p{color:var(--mut);line-height:1.9;margin-top:8px}
+footer{text-align:center;color:var(--mut);margin-top:44px;line-height:2;font-size:14px}
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.hist{margin-top:14px;font-size:13px;color:var(--mut);line-height:2;word-break:break-all}
+</style>
 </head>
-<body><div class="wrap">
-<div class="logo">⬇️ VIDEO DOWNLOADER</div>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap">
+<header class="hero">
+<div class="logo">⬇️</div>
 <h1>نزّل أي فيديو مجانًا</h1>
-<p class="sub">من فيسبوك وتيك توك وإنستجرام ويوتيوب وX — بجودة عالية، بدون برامج وبدون تسجيل</p>
-<div class="badges"><span class="badge">📘 فيسبوك</span><span class="badge">🎵 تيك توك</span><span class="badge">📸 إنستجرام</span><span class="badge">▶️ يوتيوب</span><span class="badge">𝕏 تويتر</span><span class="badge">🎧 صوت MP3</span></div>
+<p class="sub">من فيسبوك وتيك توك وإنستجرام ويوتيوب وتويتر — بجودة عالية، بدون برامج، بدون تسجيل، وبمعاينة قبل التنزيل.</p>
+<div class="badges">
+<span class="badge">📘 فيسبوك</span><span class="badge">🎵 تيك توك</span><span class="badge">📸 إنستجرام</span><span class="badge">▶️ يوتيوب</span><span class="badge">🐦 تويتر X</span><span class="badge">🎧 صوت MP3</span>
+</div>
+</header>
 
-<div class="card">
-<div class="row"><input id="url" placeholder="الصق رابط الفيديو هنا https://..."><button class="paste" onclick="pasteIt()">📋 لصق</button><button class="paste" onclick="preview()">👁️ معاينة</button></div>
-<div class="opts">
-<select id="fmt"><option value="video">🎬 فيديو MP4</option><option value="audio">🎧 صوت MP3</option></select>
-<select id="quality"><option value="720">جودة عالية 720p</option><option value="1080">أعلى جودة 1080p</option><option value="480">جودة متوسطة 480p</option><option value="360">جودة خفيفة 360p (حجم صغير)</option></select>
+<main class="card">
+<div class="drop" id="drop">
+<input id="url" placeholder="الصق رابط الفيديو هنا... أو اسحبه وسيبه هنا" autocomplete="off">
 </div>
-<button class="go" id="btn" onclick="go()">⬇️ نزّل دلوقتي مجانًا</button>
-<div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
-<div id="preview" style="display:none;text-align:right;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;margin:12px 0">
-<img id="pthumb" style="width:100%;border-radius:12px;max-height:260px;object-fit:cover">
-<div id="ptitle" style="font-weight:800;margin:10px 0 4px;line-height:1.6"></div>
-<div id="pmeta" style="color:#94a3b8;font-size:14px;line-height:1.8"></div>
-<button class="paste" style="margin-top:8px" onclick="dlThumb()">🖼️ نزّل الصورة المصغرة</button>
+<div id="platformTag"></div>
+<div class="row">
+<button class="btn" onclick="pasteIt()">📋 لصق</button>
+<button class="btn" onclick="preview()">👁️ معاينة</button>
+<select id="format"><option value="video">🎬 فيديو MP4</option><option value="audio">🎧 صوت فقط</option></select>
+<select id="quality"><option value="1080">جودة 1080p</option><option value="720" selected>جودة 720p</option><option value="480">جودة 480p</option><option value="360">جودة 360p (حجم صغير)</option></select>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
-<button class="paste" onclick="shareSite()">📤 شارك الموقع</button>
-<button class="paste" onclick="toggleTheme()">🌙 وضع ليلي/نهاري</button>
+<button class="btn go" onclick="go()">⬇️ نزّل دلوقتي</button>
+
+<div id="prog">
+<div class="ring"><svg width="130" height="130"><circle cx="65" cy="65" r="56" stroke="rgba(127,127,127,.25)" stroke-width="11" fill="none"/><circle id="ringFg" cx="65" cy="65" r="56" stroke="#22c55e" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/></svg><div class="pct" id="pct">0%</div></div>
+<div class="bar"><i id="barFill"></i></div>
+<div id="progTxt" style="margin-top:8px;color:var(--mut)"></div>
 </div>
-<details style="margin-top:14px;text-align:right"><summary>📥 تنزيل كذا فيديو مرة واحدة</summary>
-<p style="color:#cbd5e1">الصق كل رابط في سطر، وهنزّلهم واحد ورا التاني بنفس الجودة المختارة.</p>
-<textarea id="multi" rows="4" style="width:100%;padding:12px;border-radius:12px;border:0;font-family:inherit" placeholder="https://...&#10;https://..."></textarea>
-<button class="go" style="margin-top:8px" onclick="goMulti()">نزّل الكل</button></details>
-<div class="ad">
-<script>atOptions={'key':'4f90be02c6836322a174fc6e084bf842','format':'iframe','height':90,'width':728,'params':{}};</script>
-<script src="https://www.highperformanceformat.com/4f90be02c6836322a174fc6e084bf842/invoke.js"></script>
+<div id="msg"></div>
+
+<div id="preview">
+<img id="pthumb" alt="صورة الفيديو">
+<div id="ptitle"></div>
+<div id="pmeta"></div>
+<button class="btn" style="margin-top:10px" onclick="dlThumb()">🖼️ نزّل الصورة المصغرة</button>
 </div>
+
+<div class="tools">
+<button class="btn" onclick="shareSite()">📤 شارك الموقع</button>
+<button class="btn" onclick="toggleTheme()">🌙 وضع ليلي/نهاري</button>
+<button class="btn" onclick="clearAll()">🧹 مسح</button>
+</div>
+
+<details><summary>📥 تنزيل كذا فيديو مرة واحدة</summary>
+<p style="color:var(--mut);margin-top:8px;line-height:1.9">الصق كل رابط في سطر، وهنزّلهم واحد ورا التاني بنفس الجودة المختارة.</p>
+<textarea id="multi" rows="4" placeholder="https://...&#10;https://..."></textarea>
+<button class="btn go" onclick="goMulti()">نزّل الكل</button></details>
 <div class="hist" id="hist"></div>
+</main>
+
+<div class="ad"><script>atOptions={'key':'4f90be02c6836322a174fc6e084bf842','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync="false" src="https://www.highperformanceformat.com/4f90be02c6836322a174fc6e084bf842/invoke.js"></script></div>
+
+<div class="stats">
+<div class="stat"><b data-count="6">0</b><span>منصات مدعومة</span></div>
+<div class="stat"><b data-count="1080">0</b><span>أعلى جودة p</span></div>
+<div class="stat"><b data-count="100">0</b><span>% مجاني</span></div>
+<div class="stat"><b data-count="0">0</b><span>برامج مطلوبة</span></div>
 </div>
 
-<h2>ليه تستخدم موقعنا؟</h2>
-<div class="grid">
-<div class="feat"><h3>⚡ سرعة عالية</h3><p>التنزيل بيبدأ في ثوانٍ، وشريط النسبة بيوريك وصلت لكام في المية وكام ميجا نزلت.</p></div>
-<div class="feat"><h3>🎬 جودة من اختيارك</h3><p>اختار من 360p الخفيفة لحد 1080p أعلى جودة، أو نزّل الصوت بس MP3.</p></div>
-<div class="feat"><h3>🔒 بدون تسجيل</h3><p>مش محتاج حساب ولا برامج ولا تطبيقات. الصق الرابط ونزّل على طول من موبايلك أو كمبيوترك.</p></div>
-<div class="feat"><h3>👁️ معاينة قبل التنزيل</h3><p>شوف صورة الفيديو وعنوانه ومدته وحجمه التقريبي قبل ما تنزّل، ونزّل الصورة المصغرة لو عايزها.</p></div>
+<h2>ليه موقعنا مختلف؟ ✨</h2>
+<section class="feats">
+<div class="feat"><h3>👁️ معاينة قبل التنزيل</h3><p>شوف صورة الفيديو وعنوانه ومدته وحجمه التقريبي بكل جودة قبل ما تنزّل، عشان متضيعش وقتك وباقتك على فيديو غلط.</p></div>
 <div class="feat"><h3>📥 تنزيل جماعي</h3><p>الصق كذا رابط مرة واحدة وهنزّلهم ورا بعض تلقائيًا، بدل ما تنزّل واحد واحد.</p></div>
-<div class="feat"><h3>📱 يشتغل على أي جهاز</h3><p>أندرويد وآيفون وكمبيوتر، الموقع خفيف ومتجاوب مع كل الشاشات.</p></div>
-</div>
+<div class="feat"><h3>🖼️ الصورة المصغرة</h3><p>نزّل صورة الفيديو المصغرة بجودتها الأصلية لوحدها بضغطة واحدة.</p></div>
+<div class="feat"><h3>🎧 فيديو أو صوت</h3><p>نزّل الفيديو MP4 بالجودة اللي تناسبك، أو الصوت بس لو عايز تسمع من غير ما تشوف.</p></div>
+<div class="feat"><h3>📊 نسبة تنزيل حية</h3><p>شريط ودايرة تقدم بيوروك النسبة والميجا المنزّلة لحظة بلحظة لحد 100%.</p></div>
+<div class="feat"><h3>🔒 بدون تسجيل</h3><p>من غير حسابات ومن غير برامج ومن غير ما نطلب منك أي بيانات. الصق ونزّل وخلاص.</p></div>
+<div class="feat"><h3>📱 أي جهاز</h3><p>يشتغل على الموبايل والتابلت والكمبيوتر، من أي متصفح، وبوضع ليلي ونهاري.</p></div>
+<div class="feat"><h3>⚡ كشف المنصة تلقائيًا</h3><p>أول ما تلصق الرابط بنعرف منصته ونظبط التنزيل على طريقتها، حتى روابط المشاركة القصيرة.</p></div>
+</section>
 
-<h2>إزاي تنزّل فيديو؟</h2>
-<div class="steps">
-<div class="step"><b>1</b>انسخ رابط الفيديو من فيسبوك أو تيك توك أو أي منصة</div>
-<div class="step"><b>2</b>الصقه هنا واختار فيديو أو صوت والجودة اللي تعجبك</div>
-<div class="step"><b>3</b>اضغط «نزّل دلوقتي» واستنى النسبة توصل 100%</div>
-</div>
+<h2>إزاي تنزّل؟ 🚀</h2>
+<section class="steps">
+<div class="step"><i>🔗</i><b>انسخ الرابط</b><p style="color:var(--mut);line-height:1.9;margin-top:6px">من فيسبوك أو تيك توك أو إنستجرام اضغط مشاركة ثم نسخ الرابط.</p></div>
+<div class="step"><i>📋</i><b>الصقه هنا</b><p style="color:var(--mut);line-height:1.9;margin-top:6px">الصق الرابط واختار الجودة أو الصوت، واعمل معاينة لو عايز تتأكد.</p></div>
+<div class="step"><i>⬇️</i><b>نزّل واستمتع</b><p style="color:var(--mut);line-height:1.9;margin-top:6px">اضغط نزّل دلوقتي وتابع النسبة لحد ما الملف يوصل جهازك.</p></div>
+</section>
 
-<h2>أسئلة شائعة</h2>
-<details><summary>الموقع مجاني فعلًا؟</summary><p>أيوه، التنزيل مجاني بالكامل وبدون حدود، وبدون ما تعمل حساب.</p></details>
-<details><summary>أقدر أنزّل صوت بس من الفيديو؟</summary><p>أيوه، اختار «صوت MP3» من القائمة وهيتنزّل ملف الصوت بس، مناسب للأغاني والمحاضرات.</p></details>
-<details><summary>ليه بعض الفيديوهات بترفض تنزل؟</summary><p>الفيديوهات الخاصة أو المقيدة بتسجيل دخول، وبعض فيديوهات يوتيوب وتيك توك، المنصات بتحجب تنزيلها من السيرفرات. جرّب رابط فيديو عام.</p></details>
-<details><summary>الفيديو بيتحفظ فين؟</summary><p>بيتنزّل في مجلد التنزيلات على جهازك زي أي ملف بتنزّله من المتصفح.</p></details>
+<h2>أسئلة شائعة ❓</h2>
+<section class="faq">
+<details><summary>الموقع مجاني فعلًا؟</summary><p>أيوه، التنزيل مجاني بالكامل وبدون تسجيل. الإعلانات اللي في الصفحة هي اللي بتغطي تكلفة التشغيل.</p></details>
+<details><summary>ليه بعض فيديوهات يوتيوب أو إنستجرام مش بتنزل؟</summary><p>بعض المنصات بتحجب التنزيل من السيرفرات أو بتطلب تسجيل دخول لفيديوهات معينة. جرّب رابط تاني أو جودة أقل، وفيديوهات فيسبوك وتيك توك بتشتغل في الغالب.</p></details>
+<details><summary>الصوت بينزل بصيغة إيه؟</summary><p>الصوت بينزل بأفضل جودة متاحة من المصدر، وبيشتغل على كل المشغلات.</p></details>
+<details><summary>هل التنزيل قانوني؟</summary><p>نزّل بس المحتوى اللي ليك حق تنزيله أو المسموح بمشاركته، واحترم حقوق أصحاب المحتوى.</p></details>
+</section>
 
-<div class="ad" style="text-align:center;margin:24px auto"><script>atOptions={'key':'c20db010a4f0dd7220cf5f1c955081d5','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/c20db010a4f0dd7220cf5f1c955081d5"></script></div>
-<footer>استخدم الموقع لتنزيل الفيديوهات اللي ليك حق تنزيلها بس، واحترم حقوق أصحاب المحتوى.<br>نزّل فيديو © 2026</footer>
+<div class="ad"><script>atOptions={'key':'c20db010a4f0dd7220cf5f1c955081d5','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/c20db010a4f0dd7220cf5f1c955081d5"></script></div>
+
+<footer>نزّل فيديو — مجانًا وبدون برامج<br>استخدم الموقع لتنزيل المحتوى اللي ليك حق تنزيله فقط.</footer>
 </div>
+<script data-cfasync="false" src="https://bellnewyork.org/14/6bafe0c7121f58bdf7e9628075c49496"></script>
 <script>
-const API = localStorage.getItem('api') ||
-  (location.hostname.endsWith('.vercel.app') ? location.origin : 'https://video-downloader-zeta-three.vercel.app');
-async function pasteIt(){
-  try{ document.getElementById('url').value = await navigator.clipboard.readText(); }
-  catch(e){ document.getElementById('msg').textContent='الصق الرابط يدويًا في الخانة'; }
-}
-function showHist(){
-  const h=JSON.parse(localStorage.getItem('hist')||'[]');
-  document.getElementById('hist').innerHTML = h.length ? '<p style="color:#94a3b8">آخر تنزيلاتك:</p>'+h.map(x=>'<div>'+x+'</div>').join('') : '';
-}
-showHist();
-async function go(){
-  const url=document.getElementById('url').value.trim(), fmt=document.getElementById('fmt').value,
-        quality=document.getElementById('quality').value,
-        msg=document.getElementById('msg'), btn=document.getElementById('btn'),
-        bar=document.getElementById('bar'), wrap=document.getElementById('barwrap'), pct=document.getElementById('pct');
-  if(!url){msg.textContent='الصق رابط الفيديو الأول';return}
-  btn.disabled=true; wrap.style.display='block'; bar.style.width='0%'; pct.textContent='0%';
-  msg.textContent='جاري تجهيز الملف على السيرفر...';
-  try{
-    const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt,quality})});
-    if(!r.ok) throw new Error(await r.text());
-    const total=+r.headers.get('Content-Length')||0;
-    const reader=r.body.getReader(); const chunks=[]; let got=0;
-    while(true){
-      const {done,value}=await reader.read(); if(done) break;
-      chunks.push(value); got+=value.length;
-      if(total){
-        const p=Math.round(got/total*100);
-        bar.style.width=p+'%'; pct.textContent=p+'%';
-        msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا';
-      } else msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' ميجا';
-    }
-    bar.style.width='100%'; pct.textContent='100%';
-    const b=new Blob(chunks); const a=document.createElement('a');
-    a.href=URL.createObjectURL(b); a.download=fmt==='audio'?'audio.m4a':'video.mp4'; a.click();
-    msg.textContent='تم التنزيل ✅ استمتع!';
-    const h=JSON.parse(localStorage.getItem('hist')||'[]'); h.unshift(url);
-    localStorage.setItem('hist',JSON.stringify(h.slice(0,5))); showHist();
-  }catch(e){ msg.textContent='حصلت مشكلة: '+e.message; pct.textContent=''; }
-  btn.disabled=false;
-}
-
+const API=location.hostname.includes('github.io')?'https://video-downloader-zeta-three.vercel.app':'';
+const $=id=>document.getElementById(id);
 let lastThumb='';
+const plats=[['facebook.com','📘 ده رابط فيسبوك'],['fb.watch','📘 ده رابط فيسبوك'],['tiktok.com','🎵 ده رابط تيك توك'],['instagram.com','📸 ده رابط إنستجرام'],['youtube.com','▶️ ده رابط يوتيوب'],['youtu.be','▶️ ده رابط يوتيوب'],['twitter.com','🐦 ده رابط تويتر'],['x.com','🐦 ده رابط تويتر']];
+$('url').addEventListener('input',e=>{
+  const v=e.target.value.toLowerCase(),t=$('platformTag');
+  const p=plats.find(([d])=>v.includes(d));
+  t.style.display=p?'block':'none'; if(p)t.textContent=p[1]+' — جاهز للتنزيل ✅';
+});
+const drop=$('drop');
+['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.toggle('over',ev==='dragover');
+  if(ev==='drop'){const txt=e.dataTransfer.getData('text');if(txt){$('url').value=txt.trim();$('url').dispatchEvent(new Event('input'));}}}));
+async function pasteIt(){try{$('url').value=await navigator.clipboard.readText();$('url').dispatchEvent(new Event('input'));}catch(e){$('msg').textContent='المتصفح منع اللصق التلقائي، الصق الرابط يدويًا.'}}
+function clearAll(){$('url').value='';$('preview').style.display='none';$('platformTag').style.display='none';$('msg').textContent='';}
+function setProg(pct,txt){$('prog').style.display='block';$('pct').textContent=pct+'%';$('barFill').style.width=pct+'%';
+  $('ringFg').style.strokeDashoffset=352-(352*pct/100);if(txt)$('progTxt').textContent=txt;}
+function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';
+  c.style.left=Math.random()*100+'vw';c.style.background=['#22c55e','#06b6d4','#a78bfa','#f59e0b','#ec4899'][i%5];
+  c.style.animationDuration=(1.6+Math.random()*1.6)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3400);}}
+function saveHist(url){let h=JSON.parse(localStorage.getItem('hist')||'[]');h=[url,...h.filter(x=>x!==url)].slice(0,5);
+  localStorage.setItem('hist',JSON.stringify(h));renderHist();}
+function renderHist(){const h=JSON.parse(localStorage.getItem('hist')||'[]');
+  $('hist').innerHTML=h.length?'🕘 آخر تنزيلاتك:<br>'+h.map(u=>'<a href="#" onclick="document.getElementById(\'url\').value=this.textContent;return false" style="color:var(--acc2)">'+u+'</a>').join('<br>'):'';}
+renderHist();
+async function go(){
+  const url=$('url').value.trim(),msg=$('msg');
+  if(!url){msg.textContent='الصق رابط الفيديو الأول يا بطل 🔗';return;}
+  msg.textContent='';setProg(0,'جاري تجهيز الملف على السيرفر...');
+  try{
+    const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({url,format:$('format').value,quality:$('quality').value})});
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'مشكلة في التنزيل');}
+    const total=+r.headers.get('Content-Length')||0,reader=r.body.getReader();let got=0;const chunks=[];
+    while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+      if(total)setProg(Math.round(got/total*100),(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا');}
+    const blob=new Blob(chunks),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=$('format').value==='audio'?'audio.m4a':'video.mp4';a.click();
+    setProg(100,'خلص التنزيل ✅');msg.textContent='تم التنزيل بنجاح 🎉 استمتع بالفيديو';
+    confetti();saveHist(url);
+  }catch(e){$('prog').style.display='none';
+    msg.textContent='معرفناش ننزّل الفيديو ده: '+e.message+' — جرّب رابط تاني أو جودة أقل.';}
+}
 async function preview(){
-  const url=document.getElementById('url').value.trim(), msg=document.getElementById('msg');
-  if(!url){msg.textContent='الصق رابط الفيديو الأول';return}
+  const url=$('url').value.trim(),msg=$('msg');
+  if(!url){msg.textContent='الصق رابط الفيديو الأول';return;}
   msg.textContent='جاري جلب معاينة الفيديو...';
   try{
     const r=await fetch(API+'/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
-    const d=await r.json(); if(!r.ok) throw new Error(d.error||'مشكلة');
-    lastThumb=d.thumbnail||'';
-    document.getElementById('pthumb').src=lastThumb;
-    document.getElementById('ptitle').textContent=d.title||'بدون عنوان';
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'مشكلة');
+    lastThumb=d.thumbnail||'';$('pthumb').src=lastThumb;
+    $('ptitle').textContent=d.title||'بدون عنوان';
     const dur=d.duration?Math.floor(d.duration/60)+':'+String(d.duration%60).padStart(2,'0'):'';
     const sz=Object.entries(d.sizes||{}).map(([h,b])=>h+'p ≈ '+(b/1048576).toFixed(1)+' ميجا').join(' | ');
-    document.getElementById('pmeta').textContent=[d.platform,d.uploader,dur?'المدة '+dur:'',sz].filter(Boolean).join(' • ');
-    document.getElementById('preview').style.display='block';
+    $('pmeta').textContent=[d.platform,d.uploader,dur?'المدة '+dur:'',sz].filter(Boolean).join(' • ');
+    $('preview').style.display='block';
     msg.textContent='دي معاينة الفيديو، لو هو اللي عايزه اضغط نزّل دلوقتي ✅';
-  }catch(e){msg.textContent='معرفناش نجيب معاينة: '+e.message}
+  }catch(e){msg.textContent='معرفناش نجيب معاينة: '+e.message;}
 }
-function dlThumb(){ if(lastThumb){const a=document.createElement('a');a.href=lastThumb;a.target='_blank';a.click();} }
+function dlThumb(){if(lastThumb){const a=document.createElement('a');a.href=lastThumb;a.target='_blank';a.click();}}
 async function shareSite(){
   const data={title:'نزّل فيديو مجانًا',text:'موقع بينزّل فيديوهات من فيسبوك وتيك توك وإنستجرام مجانًا',url:'https://video-downloader-zeta-three.vercel.app/'};
-  if(navigator.share) await navigator.share(data);
-  else{ await navigator.clipboard.writeText(data.url); document.getElementById('msg').textContent='اتنسخ رابط الموقع، ابعته لصحابك ✅'; }
+  if(navigator.share)await navigator.share(data);
+  else{await navigator.clipboard.writeText(data.url);$('msg').textContent='اتنسخ رابط الموقع، ابعته لصحابك ✅';}
 }
-function toggleTheme(){
-  const b=document.body, light=b.dataset.light==='1';
-  b.dataset.light=light?'0':'1';
-  b.style.background=light?'':'linear-gradient(160deg,#f8fafc,#e2e8f0)';
-  b.style.color=light?'':'#0f172a';
-}
+function toggleTheme(){document.body.classList.toggle('light');}
 async function goMulti(){
-  const lines=document.getElementById('multi').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  const msg=document.getElementById('msg');
-  for(let i=0;i<lines.length;i++){
-    document.getElementById('url').value=lines[i];
-    msg.textContent='بنزّل فيديو '+(i+1)+' من '+lines.length+'...';
-    await go();
-  }
-  msg.textContent='خلصنا تنزيل الكل ✅';
+  const lines=$('multi').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  for(let i=0;i<lines.length;i++){$('url').value=lines[i];$('msg').textContent='بنزّل فيديو '+(i+1)+' من '+lines.length+'...';await go();}
+  $('msg').textContent='خلصنا تنزيل الكل ✅';
 }
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
+document.querySelectorAll('.feat').forEach(f=>io.observe(f));
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/40));
+  const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n;},35);
+});
 </script>
-<script data-cfasync="false" src="https://bellnewyork.org/14/6bafe0c7121f58bdf7e9628075c49496"></script>
-</body></html>
+</body>
+</html>
