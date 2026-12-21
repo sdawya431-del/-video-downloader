@@ -5,12 +5,15 @@
 <input id="url" placeholder="https://..."><select id="fmt"><option value="video">فيديو MP4</option><option value="audio">صوت MP3</option></select>
 <button onclick="go()">نزّل دلوقتي</button><p id="msg"></p><small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small></div>
 <script>
-const API = localStorage.getItem('api') || '';
+// Same-origin when the server itself serves this page (the deployed link);
+// on GitHub Pages there is no backend, so an explicit api address is needed.
+const API = localStorage.getItem('api') ||
+  ((location.protocol.startsWith('http') && !location.hostname.endsWith('github.io')) ? location.origin : '');
 async function go(){const url=document.getElementById('url').value.trim(),fmt=document.getElementById('fmt').value,msg=document.getElementById('msg');
 if(!url){msg.textContent='الصق اللينك الأول';return}
 if(!API){msg.textContent='الموقع محتاج سيرفر شغال: شغّل server.py وحط عنوانه. شوف README.';return}
 msg.textContent='جاري التنزيل...';
 try{const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt})});
-if(!r.ok)throw new Error(await r.text());const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fmt==='audio'?'audio.mp3':'video.mp4';a.click();msg.textContent='تم ✅';}
+if(!r.ok)throw new Error(await r.text());const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fmt==='audio'?'audio.m4a':'video.mp4';a.click();msg.textContent='تم ✅';}
 catch(e){msg.textContent='حصلت مشكلة: '+e.message}}
 </script></body></html>
