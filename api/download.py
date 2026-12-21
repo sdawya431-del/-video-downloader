@@ -1,0 +1,36 @@
+from http.server import BaseHTTPRequestHandler
+import json, os, glob, tempfile
+import yt_dlp
+
+class handler(BaseHTTPRequestHandler):
+    def _cors(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+    def do_OPTIONS(self):
+        self.send_response(204); self._cors(); self.end_headers()
+    def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            data = json.loads(self.rfile.read(length) or b"{}")
+            url = data.get("url", ""); fmt = data.get("format", "video")
+            if not url.startswith("http"): raise ValueError("bad url")
+            tmp = tempfile.mkdtemp(dir="/tmp")
+            opts = {"outtmpl": os.path.join(tmp, "media.%(ext)s"), "noplaylist": True, "quiet": True,
+                    "format": "bestaudio[ext=m4a]/bestaudio/best" if fmt == "audio" else "best[height<=720][ext=mp4]/best[height<=720]/best"}
+            with yt_dlp.YoutubeDL(opts) as ydl: ydl.download([url])
+            files = glob.glob(tmp + "/*")
+            if not files: raise ValueError("no file")
+            path = files[0]; ext = os.path.splitext(path)[1] or ".mp4"
+            body = open(path, "rb").read()
+            self.send_response(200); self._cors()
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", f'attachment; filename="media{ext}"')
+            self.send_header("Content-Length", str(len(body))); self.end_headers()
+            self.wfile.write(body)
+        except Exception as e:
+            body = json.dumps({"error": str(e)[:300]}).encode()
+            self.send_response(400); self._cors()
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body))); self.end_headers()
+            self.wfile.write(body)
