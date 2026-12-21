@@ -1,1 +1,1 @@
-{"functions": {"api/download.py": {"maxDuration": 60}}}
+{"framework": null, "functions": {"api/download.py": {"maxDuration": 60}}}
