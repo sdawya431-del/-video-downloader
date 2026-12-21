@@ -17,4 +17,4 @@ def download():
     files = glob.glob(tmp+"/*")
     if not files: return jsonify(error="no file"), 400
     return send_file(files[0], as_attachment=True)
-if __name__ == "__main__": app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+if __name__ == "__main__": app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
