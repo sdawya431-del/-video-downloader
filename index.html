@@ -1,19 +1,42 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نزّل فيديو | Video Downloader</title>
-<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}.card{background:#1e293b;padding:32px;border-radius:20px;max-width:560px;width:100%;text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px;box-sizing:border-box}button{background:#22c55e;color:#fff;font-weight:bold;cursor:pointer}#msg{min-height:24px;color:#fbbf24}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}.card{background:#1e293b;padding:32px;border-radius:20px;max-width:560px;width:100%;text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px;box-sizing:border-box}button{background:#22c55e;color:#fff;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}#msg{min-height:24px;color:#fbbf24}#barwrap{display:none;background:#0f172a;border-radius:12px;height:22px;overflow:hidden;margin:10px 0}#bar{background:#22c55e;height:100%;width:0%;transition:width .2s}#pct{font-size:28px;font-weight:bold;color:#22c55e;min-height:36px}</style></head>
 <body><div class="card"><h1>⬇️ نزّل فيديو</h1><p>الصق لينك فيديو من يوتيوب أو فيسبوك أو تيك توك أو إنستجرام أو X</p>
 <input id="url" placeholder="https://..."><select id="fmt"><option value="video">فيديو MP4</option><option value="audio">صوت MP3</option></select>
-<button onclick="go()">نزّل دلوقتي</button><p id="msg"></p><small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small></div>
+<button id="btn" onclick="go()">نزّل دلوقتي</button>
+<div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
+<small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small></div>
 <script>
-// Same-origin when the server itself serves this page (the deployed link);
-// on GitHub Pages there is no backend, so an explicit api address is needed.
 const API = localStorage.getItem('api') ||
-  ((location.protocol.startsWith('http') && !location.hostname.endsWith('github.io')) ? location.origin : '');
-async function go(){const url=document.getElementById('url').value.trim(),fmt=document.getElementById('fmt').value,msg=document.getElementById('msg');
-if(!url){msg.textContent='الصق اللينك الأول';return}
-if(!API){msg.textContent='الموقع محتاج سيرفر شغال: شغّل server.py وحط عنوانه. شوف README.';return}
-msg.textContent='جاري التنزيل...';
-try{const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt})});
-if(!r.ok)throw new Error(await r.text());const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fmt==='audio'?'audio.m4a':'video.mp4';a.click();msg.textContent='تم ✅';}
-catch(e){msg.textContent='حصلت مشكلة: '+e.message}}
+  (location.hostname.endsWith('.vercel.app') ? location.origin : 'https://video-downloader-zeta-three.vercel.app');
+async function go(){
+  const url=document.getElementById('url').value.trim(), fmt=document.getElementById('fmt').value,
+        msg=document.getElementById('msg'), btn=document.getElementById('btn'),
+        bar=document.getElementById('bar'), wrap=document.getElementById('barwrap'), pct=document.getElementById('pct');
+  if(!url){msg.textContent='الصق اللينك الأول';return}
+  btn.disabled=true; wrap.style.display='block'; bar.style.width='0%'; pct.textContent='0%';
+  msg.textContent='جاري تجهيز الملف على السيرفر...';
+  try{
+    const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt})});
+    if(!r.ok) throw new Error(await r.text());
+    const total=+r.headers.get('Content-Length')||0;
+    const reader=r.body.getReader(); const chunks=[]; let got=0;
+    while(true){
+      const {done,value}=await reader.read(); if(done) break;
+      chunks.push(value); got+=value.length;
+      if(total){
+        const p=Math.round(got/total*100);
+        bar.style.width=p+'%'; pct.textContent=p+'%';
+        msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا';
+      } else {
+        msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' ميجا';
+      }
+    }
+    bar.style.width='100%'; pct.textContent='100%';
+    const b=new Blob(chunks); const a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download=fmt==='audio'?'audio.m4a':'video.mp4'; a.click();
+    msg.textContent='تم التنزيل ✅';
+  }catch(e){ msg.textContent='حصلت مشكلة: '+e.message; pct.textContent=''; }
+  btn.disabled=false;
+}
 </script></body></html>
