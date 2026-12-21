@@ -13,7 +13,7 @@ class handler(BaseHTTPRequestHandler):
         try:
             length = int(self.headers.get("Content-Length", 0))
             data = json.loads(self.rfile.read(length) or b"{}")
-            url = data.get("url", ""); fmt = data.get("format", "video")
+            url = data.get("url", ""); fmt = data.get("format", "video"); quality = str(data.get("quality", "720"))
             if not url.startswith("http"): raise ValueError("bad url")
             if "/share/" in url or "vt.tiktok.com" in url or "vm.tiktok.com" in url:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -21,7 +21,7 @@ class handler(BaseHTTPRequestHandler):
             tmp = tempfile.mkdtemp(dir="/tmp")
             opts = {"outtmpl": os.path.join(tmp, "media.%(ext)s"), "noplaylist": True, "quiet": True,
                     "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "web"]}},
-                    "format": "bestaudio[ext=m4a]/bestaudio/best" if fmt == "audio" else "best[height<=720][ext=mp4]/best[height<=720]/best"}
+                    "format": "bestaudio[ext=m4a]/bestaudio/best" if fmt == "audio" else f"best[height<={quality}][ext=mp4]/best[height<={quality}]/best"}
             with yt_dlp.YoutubeDL(opts) as ydl: ydl.download([url])
             files = glob.glob(tmp + "/*")
             if not files: raise ValueError("no file")

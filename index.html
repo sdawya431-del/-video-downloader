@@ -1,35 +1,123 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نزّل فيديو | Video Downloader</title>
-<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}.card{background:#1e293b;padding:32px;border-radius:20px;max-width:560px;width:100%;text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px;box-sizing:border-box}button{background:#22c55e;color:#fff;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}#msg{min-height:24px;color:#fbbf24}#barwrap{display:none;background:#0f172a;border-radius:12px;height:22px;overflow:hidden;margin:10px 0}#bar{background:#22c55e;height:100%;width:0%;transition:width .2s}#pct{font-size:28px;font-weight:bold;color:#22c55e;min-height:36px}</style></head>
-<body><div class="card"><h1>⬇️ نزّل فيديو</h1><p>الصق لينك فيديو من يوتيوب أو فيسبوك أو تيك توك أو إنستجرام أو X</p>
-<input id="url" placeholder="https://..."><select id="fmt"><option value="video">فيديو MP4</option><option value="audio">صوت MP3</option></select>
-<button id="btn" onclick="go()">نزّل دلوقتي</button>
-<div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
-<small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small><div style="margin-top:16px;overflow:hidden;text-align:center">
-<script>
-  atOptions = {
-    'key' : '4f90be02c6836322a174fc6e084bf842',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نزّل فيديو مجانًا | تنزيل فيديوهات فيسبوك وتيك توك وإنستجرام ويوتيوب بدون علامة مائية</title>
+<meta name="description" content="موقع مجاني لتنزيل الفيديوهات من فيسبوك وتيك توك وإنستجرام ويوتيوب وX بجودة عالية MP4 أو صوت MP3، بدون برامج وبدون تسجيل. الصق الرابط ونزّل في ثوانٍ مع شريط نسبة التنزيل.">
+<meta name="keywords" content="تنزيل فيديو, تنزيل فيديوهات, تحميل فيديو فيسبوك, تنزيل تيك توك بدون علامة مائية, تحميل ريلز انستجرام, تنزيل يوتيوب, تحويل فيديو الى mp3, video downloader">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://video-downloader-zeta-three.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نزّل فيديو مجانًا من أي منصة">
+<meta property="og:description" content="الصق رابط الفيديو ونزّله MP4 أو MP3 في ثوانٍ، مجانًا وبدون تسجيل.">
+<meta property="og:url" content="https://video-downloader-zeta-three.vercel.app/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"نزّل فيديو","url":"https://video-downloader-zeta-three.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"تنزيل الفيديوهات من فيسبوك وتيك توك وإنستجرام ويوتيوب وX بجودة عالية أو صوت MP3 مجانًا."}
 </script>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:linear-gradient(160deg,#0b1120,#111c33 55%,#0d2b1d);color:#fff;margin:0;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.logo{text-align:center;font-size:15px;color:#94a3b8;letter-spacing:1px}
+h1{text-align:center;font-size:clamp(30px,6vw,48px);margin:10px 0 6px;background:linear-gradient(90deg,#22c55e,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#cbd5e1;font-size:17px;margin:0 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.badge{background:#1e293b;border:1px solid #334155;padding:7px 14px;border-radius:999px;font-size:14px}
+.card{background:rgba(30,41,59,.92);border:1px solid #334155;padding:26px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.row{display:flex;gap:8px}.row input{flex:1}
+input,select,button{padding:15px;border-radius:13px;border:0;font-size:16px;font-family:inherit}
+input,select{background:#fff;color:#111;width:100%}
+.paste{background:#334155;color:#fff;cursor:pointer;white-space:nowrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.go{width:100%;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:800;font-size:19px;cursor:pointer;padding:17px}
+.go:disabled{opacity:.6}
+#msg{min-height:26px;color:#fbbf24;text-align:center;font-size:16px}
+#barwrap{display:none;background:#0f172a;border-radius:12px;height:24px;overflow:hidden;margin:10px 0}
+#bar{background:linear-gradient(90deg,#16a34a,#4ade80);height:100%;width:0%;transition:width .2s}
+#pct{font-size:34px;font-weight:800;color:#22c55e;text-align:center;min-height:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.feat{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:18px;padding:20px}
+.feat h3{margin:0 0 8px;font-size:18px}.feat p{margin:0;color:#cbd5e1;line-height:1.7}
+h2{text-align:center;margin:38px 0 14px;font-size:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:18px;padding:20px;text-align:center;line-height:1.7;color:#e2e8f0}
+.step b{display:block;font-size:30px;color:#22c55e}
+details{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:14px;padding:16px 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:#cbd5e1;line-height:1.8}
+.hist{margin-top:16px}.hist div{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 14px;margin:6px 0;font-size:13px;color:#94a3b8;word-break:break-all}
+footer{text-align:center;color:#64748b;margin-top:40px;font-size:14px;line-height:1.8}
+.ad{margin-top:18px;overflow:hidden;text-align:center}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="logo">⬇️ VIDEO DOWNLOADER</div>
+<h1>نزّل أي فيديو مجانًا</h1>
+<p class="sub">من فيسبوك وتيك توك وإنستجرام ويوتيوب وX — بجودة عالية، بدون برامج وبدون تسجيل</p>
+<div class="badges"><span class="badge">📘 فيسبوك</span><span class="badge">🎵 تيك توك</span><span class="badge">📸 إنستجرام</span><span class="badge">▶️ يوتيوب</span><span class="badge">𝕏 تويتر</span><span class="badge">🎧 صوت MP3</span></div>
+
+<div class="card">
+<div class="row"><input id="url" placeholder="الصق رابط الفيديو هنا https://..."><button class="paste" onclick="pasteIt()">📋 لصق</button></div>
+<div class="opts">
+<select id="fmt"><option value="video">🎬 فيديو MP4</option><option value="audio">🎧 صوت MP3</option></select>
+<select id="quality"><option value="720">جودة عالية 720p</option><option value="1080">أعلى جودة 1080p</option><option value="480">جودة متوسطة 480p</option><option value="360">جودة خفيفة 360p (حجم صغير)</option></select>
+</div>
+<button class="go" id="btn" onclick="go()">⬇️ نزّل دلوقتي مجانًا</button>
+<div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
+<div class="ad">
+<script>atOptions={'key':'4f90be02c6836322a174fc6e084bf842','format':'iframe','height':90,'width':728,'params':{}};</script>
 <script src="https://www.highperformanceformat.com/4f90be02c6836322a174fc6e084bf842/invoke.js"></script>
 </div>
+<div class="hist" id="hist"></div>
+</div>
+
+<h2>ليه تستخدم موقعنا؟</h2>
+<div class="grid">
+<div class="feat"><h3>⚡ سرعة عالية</h3><p>التنزيل بيبدأ في ثوانٍ، وشريط النسبة بيوريك وصلت لكام في المية وكام ميجا نزلت.</p></div>
+<div class="feat"><h3>🎬 جودة من اختيارك</h3><p>اختار من 360p الخفيفة لحد 1080p أعلى جودة، أو نزّل الصوت بس MP3.</p></div>
+<div class="feat"><h3>🔒 بدون تسجيل</h3><p>مش محتاج حساب ولا برامج ولا تطبيقات. الصق الرابط ونزّل على طول من موبايلك أو كمبيوترك.</p></div>
+<div class="feat"><h3>📱 يشتغل على أي جهاز</h3><p>أندرويد وآيفون وكمبيوتر، الموقع خفيف ومتجاوب مع كل الشاشات.</p></div>
+</div>
+
+<h2>إزاي تنزّل فيديو؟</h2>
+<div class="steps">
+<div class="step"><b>1</b>انسخ رابط الفيديو من فيسبوك أو تيك توك أو أي منصة</div>
+<div class="step"><b>2</b>الصقه هنا واختار فيديو أو صوت والجودة اللي تعجبك</div>
+<div class="step"><b>3</b>اضغط «نزّل دلوقتي» واستنى النسبة توصل 100%</div>
+</div>
+
+<h2>أسئلة شائعة</h2>
+<details><summary>الموقع مجاني فعلًا؟</summary><p>أيوه، التنزيل مجاني بالكامل وبدون حدود، وبدون ما تعمل حساب.</p></details>
+<details><summary>أقدر أنزّل صوت بس من الفيديو؟</summary><p>أيوه، اختار «صوت MP3» من القائمة وهيتنزّل ملف الصوت بس، مناسب للأغاني والمحاضرات.</p></details>
+<details><summary>ليه بعض الفيديوهات بترفض تنزل؟</summary><p>الفيديوهات الخاصة أو المقيدة بتسجيل دخول، وبعض فيديوهات يوتيوب وتيك توك، المنصات بتحجب تنزيلها من السيرفرات. جرّب رابط فيديو عام.</p></details>
+<details><summary>الفيديو بيتحفظ فين؟</summary><p>بيتنزّل في مجلد التنزيلات على جهازك زي أي ملف بتنزّله من المتصفح.</p></details>
+
+<footer>استخدم الموقع لتنزيل الفيديوهات اللي ليك حق تنزيلها بس، واحترم حقوق أصحاب المحتوى.<br>نزّل فيديو © 2026</footer>
 </div>
 <script>
 const API = localStorage.getItem('api') ||
   (location.hostname.endsWith('.vercel.app') ? location.origin : 'https://video-downloader-zeta-three.vercel.app');
+async function pasteIt(){
+  try{ document.getElementById('url').value = await navigator.clipboard.readText(); }
+  catch(e){ document.getElementById('msg').textContent='الصق الرابط يدويًا في الخانة'; }
+}
+function showHist(){
+  const h=JSON.parse(localStorage.getItem('hist')||'[]');
+  document.getElementById('hist').innerHTML = h.length ? '<p style="color:#94a3b8">آخر تنزيلاتك:</p>'+h.map(x=>'<div>'+x+'</div>').join('') : '';
+}
+showHist();
 async function go(){
   const url=document.getElementById('url').value.trim(), fmt=document.getElementById('fmt').value,
+        quality=document.getElementById('quality').value,
         msg=document.getElementById('msg'), btn=document.getElementById('btn'),
         bar=document.getElementById('bar'), wrap=document.getElementById('barwrap'), pct=document.getElementById('pct');
-  if(!url){msg.textContent='الصق اللينك الأول';return}
+  if(!url){msg.textContent='الصق رابط الفيديو الأول';return}
   btn.disabled=true; wrap.style.display='block'; bar.style.width='0%'; pct.textContent='0%';
   msg.textContent='جاري تجهيز الملف على السيرفر...';
   try{
-    const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt})});
+    const r=await fetch(API+'/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format:fmt,quality})});
     if(!r.ok) throw new Error(await r.text());
     const total=+r.headers.get('Content-Length')||0;
     const reader=r.body.getReader(); const chunks=[]; let got=0;
@@ -40,15 +128,16 @@ async function go(){
         const p=Math.round(got/total*100);
         bar.style.width=p+'%'; pct.textContent=p+'%';
         msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا';
-      } else {
-        msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' ميجا';
-      }
+      } else msg.textContent='جاري التنزيل... '+(got/1048576).toFixed(1)+' ميجا';
     }
     bar.style.width='100%'; pct.textContent='100%';
     const b=new Blob(chunks); const a=document.createElement('a');
     a.href=URL.createObjectURL(b); a.download=fmt==='audio'?'audio.m4a':'video.mp4'; a.click();
-    msg.textContent='تم التنزيل ✅';
+    msg.textContent='تم التنزيل ✅ استمتع!';
+    const h=JSON.parse(localStorage.getItem('hist')||'[]'); h.unshift(url);
+    localStorage.setItem('hist',JSON.stringify(h.slice(0,5))); showHist();
   }catch(e){ msg.textContent='حصلت مشكلة: '+e.message; pct.textContent=''; }
   btn.disabled=false;
 }
-</script></body></html>
+</script>
+</body></html>
