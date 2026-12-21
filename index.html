@@ -60,13 +60,27 @@ footer{text-align:center;color:#64748b;margin-top:40px;font-size:14px;line-heigh
 <div class="badges"><span class="badge">📘 فيسبوك</span><span class="badge">🎵 تيك توك</span><span class="badge">📸 إنستجرام</span><span class="badge">▶️ يوتيوب</span><span class="badge">𝕏 تويتر</span><span class="badge">🎧 صوت MP3</span></div>
 
 <div class="card">
-<div class="row"><input id="url" placeholder="الصق رابط الفيديو هنا https://..."><button class="paste" onclick="pasteIt()">📋 لصق</button></div>
+<div class="row"><input id="url" placeholder="الصق رابط الفيديو هنا https://..."><button class="paste" onclick="pasteIt()">📋 لصق</button><button class="paste" onclick="preview()">👁️ معاينة</button></div>
 <div class="opts">
 <select id="fmt"><option value="video">🎬 فيديو MP4</option><option value="audio">🎧 صوت MP3</option></select>
 <select id="quality"><option value="720">جودة عالية 720p</option><option value="1080">أعلى جودة 1080p</option><option value="480">جودة متوسطة 480p</option><option value="360">جودة خفيفة 360p (حجم صغير)</option></select>
 </div>
 <button class="go" id="btn" onclick="go()">⬇️ نزّل دلوقتي مجانًا</button>
 <div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
+<div id="preview" style="display:none;text-align:right;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;margin:12px 0">
+<img id="pthumb" style="width:100%;border-radius:12px;max-height:260px;object-fit:cover">
+<div id="ptitle" style="font-weight:800;margin:10px 0 4px;line-height:1.6"></div>
+<div id="pmeta" style="color:#94a3b8;font-size:14px;line-height:1.8"></div>
+<button class="paste" style="margin-top:8px" onclick="dlThumb()">🖼️ نزّل الصورة المصغرة</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
+<button class="paste" onclick="shareSite()">📤 شارك الموقع</button>
+<button class="paste" onclick="toggleTheme()">🌙 وضع ليلي/نهاري</button>
+</div>
+<details style="margin-top:14px;text-align:right"><summary>📥 تنزيل كذا فيديو مرة واحدة</summary>
+<p style="color:#cbd5e1">الصق كل رابط في سطر، وهنزّلهم واحد ورا التاني بنفس الجودة المختارة.</p>
+<textarea id="multi" rows="4" style="width:100%;padding:12px;border-radius:12px;border:0;font-family:inherit" placeholder="https://...&#10;https://..."></textarea>
+<button class="go" style="margin-top:8px" onclick="goMulti()">نزّل الكل</button></details>
 <div class="ad">
 <script>atOptions={'key':'4f90be02c6836322a174fc6e084bf842','format':'iframe','height':90,'width':728,'params':{}};</script>
 <script src="https://www.highperformanceformat.com/4f90be02c6836322a174fc6e084bf842/invoke.js"></script>
@@ -79,6 +93,8 @@ footer{text-align:center;color:#64748b;margin-top:40px;font-size:14px;line-heigh
 <div class="feat"><h3>⚡ سرعة عالية</h3><p>التنزيل بيبدأ في ثوانٍ، وشريط النسبة بيوريك وصلت لكام في المية وكام ميجا نزلت.</p></div>
 <div class="feat"><h3>🎬 جودة من اختيارك</h3><p>اختار من 360p الخفيفة لحد 1080p أعلى جودة، أو نزّل الصوت بس MP3.</p></div>
 <div class="feat"><h3>🔒 بدون تسجيل</h3><p>مش محتاج حساب ولا برامج ولا تطبيقات. الصق الرابط ونزّل على طول من موبايلك أو كمبيوترك.</p></div>
+<div class="feat"><h3>👁️ معاينة قبل التنزيل</h3><p>شوف صورة الفيديو وعنوانه ومدته وحجمه التقريبي قبل ما تنزّل، ونزّل الصورة المصغرة لو عايزها.</p></div>
+<div class="feat"><h3>📥 تنزيل جماعي</h3><p>الصق كذا رابط مرة واحدة وهنزّلهم ورا بعض تلقائيًا، بدل ما تنزّل واحد واحد.</p></div>
 <div class="feat"><h3>📱 يشتغل على أي جهاز</h3><p>أندرويد وآيفون وكمبيوتر، الموقع خفيف ومتجاوب مع كل الشاشات.</p></div>
 </div>
 
@@ -139,6 +155,47 @@ async function go(){
     localStorage.setItem('hist',JSON.stringify(h.slice(0,5))); showHist();
   }catch(e){ msg.textContent='حصلت مشكلة: '+e.message; pct.textContent=''; }
   btn.disabled=false;
+}
+
+let lastThumb='';
+async function preview(){
+  const url=document.getElementById('url').value.trim(), msg=document.getElementById('msg');
+  if(!url){msg.textContent='الصق رابط الفيديو الأول';return}
+  msg.textContent='جاري جلب معاينة الفيديو...';
+  try{
+    const r=await fetch(API+'/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.error||'مشكلة');
+    lastThumb=d.thumbnail||'';
+    document.getElementById('pthumb').src=lastThumb;
+    document.getElementById('ptitle').textContent=d.title||'بدون عنوان';
+    const dur=d.duration?Math.floor(d.duration/60)+':'+String(d.duration%60).padStart(2,'0'):'';
+    const sz=Object.entries(d.sizes||{}).map(([h,b])=>h+'p ≈ '+(b/1048576).toFixed(1)+' ميجا').join(' | ');
+    document.getElementById('pmeta').textContent=[d.platform,d.uploader,dur?'المدة '+dur:'',sz].filter(Boolean).join(' • ');
+    document.getElementById('preview').style.display='block';
+    msg.textContent='دي معاينة الفيديو، لو هو اللي عايزه اضغط نزّل دلوقتي ✅';
+  }catch(e){msg.textContent='معرفناش نجيب معاينة: '+e.message}
+}
+function dlThumb(){ if(lastThumb){const a=document.createElement('a');a.href=lastThumb;a.target='_blank';a.click();} }
+async function shareSite(){
+  const data={title:'نزّل فيديو مجانًا',text:'موقع بينزّل فيديوهات من فيسبوك وتيك توك وإنستجرام مجانًا',url:'https://video-downloader-zeta-three.vercel.app/'};
+  if(navigator.share) await navigator.share(data);
+  else{ await navigator.clipboard.writeText(data.url); document.getElementById('msg').textContent='اتنسخ رابط الموقع، ابعته لصحابك ✅'; }
+}
+function toggleTheme(){
+  const b=document.body, light=b.dataset.light==='1';
+  b.dataset.light=light?'0':'1';
+  b.style.background=light?'':'linear-gradient(160deg,#f8fafc,#e2e8f0)';
+  b.style.color=light?'':'#0f172a';
+}
+async function goMulti(){
+  const lines=document.getElementById('multi').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const msg=document.getElementById('msg');
+  for(let i=0;i<lines.length;i++){
+    document.getElementById('url').value=lines[i];
+    msg.textContent='بنزّل فيديو '+(i+1)+' من '+lines.length+'...';
+    await go();
+  }
+  msg.textContent='خلصنا تنزيل الكل ✅';
 }
 </script>
 </body></html>
