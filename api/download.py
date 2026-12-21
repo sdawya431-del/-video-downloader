@@ -1,5 +1,5 @@
 from http.server import BaseHTTPRequestHandler
-import json, os, glob, tempfile
+import json, os, glob, tempfile, urllib.request
 import yt_dlp
 
 class handler(BaseHTTPRequestHandler):
@@ -15,6 +15,9 @@ class handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length) or b"{}")
             url = data.get("url", ""); fmt = data.get("format", "video")
             if not url.startswith("http"): raise ValueError("bad url")
+            if "/share/" in url or "vt.tiktok.com" in url or "vm.tiktok.com" in url:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp: url = resp.geturl()
             tmp = tempfile.mkdtemp(dir="/tmp")
             opts = {"outtmpl": os.path.join(tmp, "media.%(ext)s"), "noplaylist": True, "quiet": True,
                     "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "web"]}},
