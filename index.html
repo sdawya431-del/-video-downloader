@@ -5,7 +5,19 @@
 <input id="url" placeholder="https://..."><select id="fmt"><option value="video">فيديو MP4</option><option value="audio">صوت MP3</option></select>
 <button id="btn" onclick="go()">نزّل دلوقتي</button>
 <div id="pct"></div><div id="barwrap"><div id="bar"></div></div><p id="msg"></p>
-<small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small></div>
+<small>استخدمه بس للفيديوهات اللي ليك حق تنزيلها.</small><div style="margin-top:16px;overflow:hidden;text-align:center">
+<script>
+  atOptions = {
+    'key' : '4f90be02c6836322a174fc6e084bf842',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/4f90be02c6836322a174fc6e084bf842/invoke.js"></script>
+</div>
+</div>
 <script>
 const API = localStorage.getItem('api') ||
   (location.hostname.endsWith('.vercel.app') ? location.origin : 'https://video-downloader-zeta-three.vercel.app');
