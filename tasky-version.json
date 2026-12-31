@@ -1,9 +1,19 @@
 {
-  "downloadUrl": "https://drive.google.com/uc?id=1t83bSEhVaFWoqWxKOReUXvKg_bfaOSjI&export=download",
-  "latestVersionCode": 8,
-  "latestVersionName": "1.4.3",
+  "version": "1.4.4",
+  "versionCode": 9,
+  "downloadUrl": "https://github.com/sdawya431-del/tasky-app/releases/download/v1.4.4/Tasky-1.4.4-full.apk",
+  "downloadUrlArm64": "https://github.com/sdawya431-del/tasky-app/releases/download/v1.4.4/Tasky-1.4.4-arm64.apk",
+  "downloadUrlFull": "https://github.com/sdawya431-del/tasky-app/releases/download/v1.4.4/Tasky-1.4.4-full.apk",
+  "sha256": "88a29b796be859904ccda65177cedd557c6684a1b34bd3764bfb320e4169cf21",
+  "sha256Arm64": "fa9ccc0dc69429f05c01d4690f7ce00662d3597e1a80cacfebef8476ff5169a7",
+  "sha256Full": "88a29b796be859904ccda65177cedd557c6684a1b34bd3764bfb320e4169cf21",
+  "size": 71487357,
+  "sizeArm64": 38362692,
+  "sizeFull": 71487357,
+  "latestVersionCode": 9,
+  "latestVersionName": "1.4.4",
   "minimumSupportedVersionCode": 8,
-  "publishedAt": "2026-12-21T14:16:00Z",
-  "releaseNotesAr": "عربي أولًا، بوصلة قبلة حقيقية، موقع صلاة اختياري، OCR عربي أوفلاين، فلاش كاردز SRS، نسخ احتياطي تلقائي محلي، كارت يومك، منبه صلاة صوتي، وتنبيه تحديثات داخل التطبيق.",
-  "releaseNotesEn": "Arabic-first launch, real Qibla compass, optional prayer location, offline Arabic OCR, SRS flashcards, automatic local backup, Your Day card, voice prayer alarm, and in-app update alerts."
+  "publishedAt": "2026-12-31T08:39:00Z",
+  "releaseNotesAr": "إصلاح التمرير في جميع الشاشات، أيقونة جديدة، عبارة تحفيزية عند كل فتح، منزّل فيديو داخل التطبيق (Facebook وTikTok يعملان، YouTube محظور من خوادم الاستضافة، وبعض Instagram يحتاج تسجيل دخول)، منبّه مزعج داخل Tasky، صلاحيات أقل، OCR دون اتصال بالعربية والإنجليزية، وتحديث داخل التطبيق مع التحقق SHA-256.",
+  "releaseNotesEn": "Scroll fixed across screens, new icon, motivational entrance each opening, video downloader inside the app (Facebook/TikTok work, YouTube blocked from hosting servers, some Instagram needs login), annoying alarm inside Tasky, fewer permissions, offline Tesseract OCR Arabic/English, and in-app update with SHA-256 verification."
 }
